@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Proxia</title>
+<meta name="claude:search" content="Catálogo de herramientas de IA ya armadas, en español, de la marca Proxia. Se filtra por tipo de persona (emprendedor, comercio, estudiante, profesional) y por lo que se quiere resolver. Cada tarjeta muestra el problema, qué hace la herramienta y con qué se arma. Estilo claro, violeta y crema. También: menú de productos, página de servicios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: una columna angosta, filtros arriba, tarjetas apiladas; en pantallas anchas, dos columnas. */
+  --bg:#F3F1EA; --surface:#FFFFFF; --ink:#1B1245; --muted:#5A5878; --accent:#5B4CF5; --soft:#E4E0F6; --line:#D9D5E8; --warn:#8A5A00; --warn-bg:#FDE9C3;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F0B26; --surface:#1B1545; --ink:#F3F1EA; --muted:#B5B1D6; --accent:#8B7DFF; --soft:#2A2268; --line:#3A3180; --warn:#FDE9C3; --warn-bg:#5A3F00;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F0B26; --surface:#1B1545; --ink:#F3F1EA; --muted:#B5B1D6; --accent:#8B7DFF; --soft:#2A2268; --line:#3A3180; --warn:#FDE9C3; --warn-bg:#5A3F00;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);line-height:1.45;-webkit-text-size-adjust:100%}
+h1,h2,h3{text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.tile{width:44px;height:44px;border-radius:12px;background:var(--accent);display:grid;place-items:center}
+.brand b{font-size:24px;letter-spacing:-.01em}
+.hero{margin-top:26px}
+.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.hero p{margin:12px 0 0;font-size:18px;color:var(--muted);max-width:56ch}
+.state{margin-top:18px;display:inline-flex;gap:8px;align-items:center;font-size:14px;background:var(--warn-bg);color:var(--warn);padding:7px 12px;border-radius:999px;font-weight:600}
+</style>
+<header class="wrap">
+  <div class="brand">
+    <div class="tile" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M6 21V5h7.5a4.5 4.5 0 0 1 0 9H6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 19h8m-3-3 3 3-3 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <b>Proxia</b>
+  </div>
+  <div class="hero">
+    <h1>Herramientas de IA <span>ya armadas.</span></h1>
+    <p>Elegí por lo que necesitás resolver. Cada una viene con guía paso a paso, en español.</p>
+    <div class="state">En preparación: las herramientas se están probando</div>
+  </div>
+</header>
+
+<style>
+.filters{max-width:980px;margin:0 auto;padding:22px 18px 4px;display:grid;gap:16px}
+.group h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);padding:9px 15px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s}
+.chip[hidden]{display:none}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.count{max-width:980px;margin:0 auto;padding:14px 18px 0;color:var(--muted);font-size:14px}
+</style>
+<section class="filters" aria-label="Filtros">
+  <div class="group">
+    <h2>Soy</h2>
+    <div class="chips" data-filter="who">
+      <button class="chip" type="button" data-v="todos" aria-pressed="true">Todos</button>
+      <button class="chip" type="button" data-v="emprendedor" aria-pressed="false">Emprendedor/a</button>
+      <button class="chip" type="button" data-v="comercio" aria-pressed="false">Comercio</button>
+      <button class="chip" type="button" data-v="estudiante" aria-pressed="false">Estudiante</button>
+      <button class="chip" type="button" data-v="profesional" aria-pressed="false">Profesional</button>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Quiero</h2>
+    <div class="chips" data-filter="need">
+      <button class="chip" type="button" data-v="todo" aria-pressed="true">Ver todo</button>
+      <button class="chip" type="button" data-v="ventas" aria-pressed="false">Controlar ventas y stock</button>
+      <button class="chip" type="button" data-v="clientes" aria-pressed="false">Atender mejor a mis clientes</button>
+      <button class="chip" type="button" data-v="organizar" aria-pressed="false">Organizar mis tareas</button>
+      <button class="chip" type="button" data-v="cuentas" aria-pressed="false">Ordenar mis cuentas</button>
+      <button class="chip" type="button" data-v="datos" aria-pressed="false">Trabajar con mis datos</button>
+      <button class="chip" type="button" data-v="estudio" aria-pressed="false">Estudiar mejor</button>
+    </div>
+  </div>
+</section>
+<div class="count" id="count" aria-live="polite">Mostrando 17 de 17 herramientas</div>
+
+<style>
+.grid{max-width:980px;margin:0 auto;padding:16px 18px 8px;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card[hidden]{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ico{width:52px;height:52px;border-radius:15px;background:var(--accent);display:grid;place-items:center;flex:none}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+.pill.soon{background:var(--soft);color:var(--ink)}
+.q{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.what{margin:0;color:var(--muted);font-size:16px}
+.name{font-size:14px;font-weight:600;color:var(--accent)}
+.meta{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.meta dt{color:var(--muted);font-weight:500}
+.meta dd{margin:0;font-weight:500}
+.meta div{display:flex;gap:10px;flex-wrap:wrap}
+.meta dt{min-width:92px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;background:var(--soft);color:var(--ink);padding:4px 9px;border-radius:999px}
+.btn{margin-top:auto;font:inherit;font-weight:600;font-size:15px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);padding:12px 16px;border-radius:14px;cursor:not-allowed;text-align:center}
+.more{border-style:dashed;background:transparent;justify-content:center;align-items:flex-start}
+.more .q{color:var(--muted)}
+</style>
+<main class="grid" id="grid">
+
+  <article class="card" data-who="emprendedor comercio" data-need="ventas">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="5" y="6" width="7" height="6" rx="1.5" fill="#fff"/><rect x="15" y="7.5" width="10" height="3" rx="1.5" fill="#FDE0A0"/><rect x="5" y="14" width="7" height="6" rx="1.5" fill="#fff"/><rect x="15" y="15.5" width="10" height="3" rx="1.5" fill="#fff"/><rect x="5" y="22" width="7" height="4" rx="1.5" fill="#fff"/><rect x="15" y="22.5" width="10" height="3" rx="1.5" fill="#fff"/></svg></div>
+      <span class="pill">En preparación</span>
+    </div>
+    <h3 class="q">¿Se te acaba el stock sin avisar?</h3>
+    <p class="what">Anotás cada salida y la hoja marca sola lo que se está por agotar. Te llega un resumen por mail.</p>
+    <div class="name">Control de stock con alertas</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Comercios</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Sheets y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="comercio emprendedor" data-need="ventas">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="4" y="8" width="22" height="15" rx="3" fill="#fff"/><path d="M6 11l9 6.5L24 11" stroke="#5B4CF5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="pill">En preparación</span>
+    </div>
+    <h3 class="q">¿Armás el reporte de ventas cada lunes?</h3>
+    <p class="what">Cada lunes a las 9 te llega por mail el resumen escrito, listo para leer.</p>
+    <div class="name">Reporte semanal de ventas por mail</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Comercios</span><span class="tag">Emprendedores</span></dd></div>
+      <div><dt>Se arma con</dt><dd>n8n y Google Sheets</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="estudiante profesional emprendedor" data-need="organizar">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="6" height="6" rx="1.8"/><path d="M6.5 9l1.6 1.6L10.4 7.6"/><rect x="5" y="17" width="6" height="6" rx="1.8"/><path d="M15 9h10M15 20h10"/></g></svg></div>
+      <span class="pill">En preparación</span>
+    </div>
+    <h3 class="q">¿Se te pierden los pendientes?</h3>
+    <p class="what">Le escribís un pendiente desde el celular y lo guarda solo en tu hoja, con su categoría.</p>
+    <div class="name">Pendientes con tu asistente</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Estudiantes</span><span class="tag">Profesionales</span><span class="tag">Emprendedores</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Telegram, n8n y Google Sheets</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="profesional comercio" data-need="clientes">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="5" y="7" width="20" height="18" rx="3.5" fill="#fff"/><rect x="5" y="7" width="20" height="6" rx="3" fill="#FDE0A0"/><g fill="#5B4CF5"><rect x="9" y="16" width="3" height="3" rx=".8"/><rect x="13.5" y="16" width="3" height="3" rx=".8"/><rect x="18" y="16" width="3" height="3" rx=".8"/><rect x="9" y="20.5" width="3" height="3" rx=".8"/><rect x="13.5" y="20.5" width="3" height="3" rx=".8"/></g></svg></div>
+      <span class="pill">En preparación</span>
+    </div>
+    <h3 class="q">¿Tus clientes se olvidan del turno?</h3>
+    <p class="what">Tu cliente elige un horario libre y recibe el recordatorio el día anterior, solo.</p>
+    <div class="name">Turnos con recordatorios</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span><span class="tag">Comercios</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Forms, Sheets y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="emprendedor comercio" data-need="cuentas">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="9" stroke="#fff" stroke-width="2.4"/><path d="M15 10v10M12 12.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2.4-3 1.2-3 2.4 1.3 2 3 2 3-.8 3-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿No sabés en qué se va la plata del negocio?</h3>
+    <p class="what">Los gastos se cargan con un formulario y te llega un resumen mensual por mail.</p>
+    <div class="name">Control de gastos del negocio</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Comercios</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Forms, Sheets y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="emprendedor profesional comercio" data-need="cuentas">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="9" stroke="#fff" stroke-width="2.4"/><path d="M15 10v10M12 12.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2.4-3 1.2-3 2.4 1.3 2 3 2 3-.8 3-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Se te pasa cobrar a tiempo?</h3>
+    <p class="what">Te avisa por mail qué clientes tienen pagos vencidos.</p>
+    <div class="name">Recordatorio de cobros</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Profesionales</span><span class="tag">Comercios</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Sheets y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="profesional emprendedor" data-need="cuentas">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="9" stroke="#fff" stroke-width="2.4"/><path d="M15 10v10M12 12.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2.4-3 1.2-3 2.4 1.3 2 3 2 3-.8 3-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Armás cada presupuesto a mano?</h3>
+    <p class="what">Completás un formulario y el presupuesto sale en PDF por mail.</p>
+    <div class="name">Presupuestos automáticos</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span><span class="tag">Emprendedores</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Forms, Sheets, Docs y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="comercio emprendedor" data-need="clientes">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="11" r="4.5" fill="#fff"/><path d="M6.5 25c0-5 3.8-8 8.5-8s8.5 3 8.5 8" fill="#fff"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Los pedidos te llegan por mil lados?</h3>
+    <p class="what">Se ordenan en una hoja y el cliente recibe la confirmación por mail.</p>
+    <div class="name">Formulario de pedidos</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Comercios</span><span class="tag">Emprendedores</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Forms, Sheets y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="emprendedor profesional" data-need="clientes">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="11" r="4.5" fill="#fff"/><path d="M6.5 25c0-5 3.8-8 8.5-8s8.5 3 8.5 8" fill="#fff"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Perdés el rastro de tus clientes?</h3>
+    <p class="what">Registra contactos, estado y próxima fecha de seguimiento, con aviso por mail.</p>
+    <div class="name">Seguimiento de clientes</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Profesionales</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Sheets, Forms y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="estudiante" data-need="estudio">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M4 12l11-5 11 5-11 5z" fill="#fff"/><path d="M9 15v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Se te juntan los exámenes?</h3>
+    <p class="what">Un calendario de materias y exámenes con avisos antes de cada fecha.</p>
+    <div class="name">Plan de estudio</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Estudiantes</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Notion o Google Sheets, y Google Calendar</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="profesional emprendedor" data-need="organizar">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="6" height="6" rx="1.8"/><path d="M6.5 9l1.6 1.6L10.4 7.6"/><rect x="5" y="17" width="6" height="6" rx="1.8"/><path d="M15 9h10M15 20h10"/></g></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Tenés proyectos y clientes desordenados?</h3>
+    <p class="what">Una plantilla lista para organizar proyectos, clientes y entregas.</p>
+    <div class="name">Tablero de proyectos y tareas</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span><span class="tag">Emprendedores</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Notion</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="emprendedor comercio" data-need="organizar">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="6" height="6" rx="1.8"/><path d="M6.5 9l1.6 1.6L10.4 7.6"/><rect x="5" y="17" width="6" height="6" rx="1.8"/><path d="M15 9h10M15 20h10"/></g></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿No sabés qué publicar esta semana?</h3>
+    <p class="what">Planificás las publicaciones y marcás lo que falta publicar.</p>
+    <div class="name">Calendario de contenido para redes</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Comercios</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Notion o Google Sheets</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="profesional emprendedor comercio" data-need="datos">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="6" y="15" width="4.5" height="9" rx="1.2" fill="#fff"/><rect x="13" y="9" width="4.5" height="15" rx="1.2" fill="#FDE0A0"/><rect x="20" y="5" width="4.5" height="19" rx="1.2" fill="#fff"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Tus planillas llegan desordenadas?</h3>
+    <p class="what">Subís un Excel o CSV y vuelve ordenado, sin duplicados y con un resumen.</p>
+    <div class="name">Limpiador de planillas</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span><span class="tag">Emprendedores</span><span class="tag">Comercios</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Colab y Python</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="comercio emprendedor" data-need="ventas">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="5" y="6" width="7" height="6" rx="1.5" fill="#fff"/><rect x="15" y="7.5" width="10" height="3" rx="1.5" fill="#FDE0A0"/><rect x="5" y="14" width="7" height="6" rx="1.5" fill="#fff"/><rect x="15" y="15.5" width="10" height="3" rx="1.5" fill="#fff"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿No ves cómo van tus ventas?</h3>
+    <p class="what">Gráficos de ventas por producto y por mes a partir de tu hoja.</p>
+    <div class="name">Panel de ventas</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Comercios</span><span class="tag">Emprendedores</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Looker Studio y Google Sheets</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="profesional" data-need="cuentas">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="9" stroke="#fff" stroke-width="2.4"/><path d="M15 10v10M12 12.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2.4-3 1.2-3 2.4 1.3 2 3 2 3-.8 3-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Calculás a mano cuánto facturar?</h3>
+    <p class="what">Anotás las horas por cliente y calcula el total de cada mes.</p>
+    <div class="name">Registro de horas y facturación</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Sheets y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="comercio profesional" data-need="clientes">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="11" r="4.5" fill="#fff"/><path d="M6.5 25c0-5 3.8-8 8.5-8s8.5 3 8.5 8" fill="#fff"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿No sabés qué opinan tus clientes?</h3>
+    <p class="what">Envía la encuesta al cliente y resume las respuestas cada semana.</p>
+    <div class="name">Encuesta de satisfacción</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Comercios</span><span class="tag">Profesionales</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Forms, Sheets y Apps Script</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card" data-who="estudiante" data-need="estudio">
+    <div class="top">
+      <div class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M4 12l11-5 11 5-11 5z" fill="#fff"/><path d="M9 15v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+      <span class="pill soon">Próximamente</span>
+    </div>
+    <h3 class="q">¿Tenés muchos apuntes para repasar?</h3>
+    <p class="what">Pegás el texto y devuelve un resumen y preguntas de repaso.</p>
+    <div class="name">Resumen de apuntes con IA</div>
+    <dl class="meta">
+      <div><dt>Para</dt><dd class="tags"><span class="tag">Estudiantes</span></dd></div>
+      <div><dt>Se arma con</dt><dd>Google Colab y la API gratuita de Gemini</dd></div>
+    </dl>
+    <button class="btn" type="button" disabled>Próximamente</button>
+  </article>
+
+  <article class="card more" id="more">
+    <h3 class="q">Más herramientas en camino</h3>
+    <p class="what">Se van sumando a este catálogo a medida que se prueban.</p>
+  </article>
+</main>
+
+<style>
+footer{max-width:980px;margin:0 auto;padding:18px 18px 48px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+footer b{color:var(--ink)}
+</style>
+<footer>
+  <div>Los servicios que cada herramienta necesita y sus condiciones se explican en su guía.</div>
+  <div><b>@proxia_ia</b> en Instagram. IA práctica, lista para usar.</div>
+</footer>
+
+<script>
+(function(){
+  var state={who:"todos",need:"todo"};
+  var cards=[].slice.call(document.querySelectorAll("#grid .card[data-who]"));
+  var more=document.getElementById("more");
+  var count=document.getElementById("count");
+  var needChips=[].slice.call(document.querySelectorAll('[data-filter="need"] .chip'));
+  function apply(){
+    var shown=0;
+    var avail={};
+    cards.forEach(function(c){
+      if(state.who==='todos'||c.dataset.who.split(' ').indexOf(state.who)>-1)avail[c.dataset.need]=true;
+    });
+    needChips.forEach(function(ch){
+      var v=ch.dataset.v; ch.hidden=!(v==='todo'||avail[v]);
+    });
+    if(state.need!=='todo'&&!avail[state.need]){
+      state.need='todo';
+      needChips.forEach(function(ch){ch.setAttribute('aria-pressed',ch.dataset.v==='todo'?'true':'false')});
+    }
+    cards.forEach(function(c){
+      var okWho=state.who==="todos"||c.dataset.who.split(" ").indexOf(state.who)>-1;
+      var okNeed=state.need==="todo"||c.dataset.need===state.need;
+      var ok=okWho&&okNeed; c.hidden=!ok; if(ok)shown++;
+    });
+    more.hidden=false;
+    count.textContent=shown===0?"No hay herramientas para esta combinación todavía. Probá con otra opción.":"Mostrando "+shown+" de "+cards.length+" herramientas";
+  }
+  document.querySelectorAll(".chips").forEach(function(g){
+    g.addEventListener("click",function(e){
+      var b=e.target.closest(".chip"); if(!b)return;
+      g.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      state[g.dataset.filter]=b.dataset.v; apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
