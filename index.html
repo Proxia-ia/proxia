@@ -114,7 +114,9 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .meta dt{min-width:92px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:12px;font-weight:600;background:var(--soft);color:var(--ink);padding:4px 9px;border-radius:999px}
-.btn{margin-top:auto;font:inherit;font-weight:600;font-size:15px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);padding:12px 16px;border-radius:14px;cursor:not-allowed;text-align:center}
+.btn{margin-top:auto;font:inherit;font-weight:600;font-size:15px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);padding:12px 16px;border-radius:14px;cursor:pointer;text-align:center;transition:background .15s,color .15s}
+.btn:hover{background:var(--accent);color:#fff}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .more{border-style:dashed;background:transparent;justify-content:center;align-items:flex-start}
 .more .q{color:var(--muted)}
 </style>
@@ -132,7 +134,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Comercios</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Sheets y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="comercio emprendedor" data-need="ventas">
@@ -147,7 +149,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Comercios</span><span class="tag">Emprendedores</span></dd></div>
       <div><dt>Se arma con</dt><dd>n8n y Google Sheets</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="estudiante profesional emprendedor" data-need="organizar">
@@ -162,7 +164,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Estudiantes</span><span class="tag">Profesionales</span><span class="tag">Emprendedores</span></dd></div>
       <div><dt>Se arma con</dt><dd>Telegram, n8n y Google Sheets</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="profesional comercio" data-need="clientes">
@@ -177,7 +179,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span><span class="tag">Comercios</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Forms, Sheets y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="emprendedor comercio" data-need="cuentas">
@@ -192,7 +194,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Comercios</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Forms, Sheets y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="emprendedor profesional comercio" data-need="cuentas">
@@ -207,7 +209,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Profesionales</span><span class="tag">Comercios</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Sheets y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="profesional emprendedor" data-need="cuentas">
@@ -222,7 +224,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span><span class="tag">Emprendedores</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Forms, Sheets, Docs y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="comercio emprendedor" data-need="clientes">
@@ -237,7 +239,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Comercios</span><span class="tag">Emprendedores</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Forms, Sheets y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="emprendedor profesional" data-need="clientes">
@@ -252,7 +254,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Profesionales</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Sheets, Forms y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="estudiante" data-need="estudio">
@@ -267,7 +269,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Estudiantes</span></dd></div>
       <div><dt>Se arma con</dt><dd>Notion o Google Sheets, y Google Calendar</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="profesional emprendedor" data-need="organizar">
@@ -282,7 +284,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span><span class="tag">Emprendedores</span></dd></div>
       <div><dt>Se arma con</dt><dd>Notion</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="emprendedor comercio" data-need="organizar">
@@ -297,7 +299,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Emprendedores</span><span class="tag">Comercios</span></dd></div>
       <div><dt>Se arma con</dt><dd>Notion o Google Sheets</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="profesional emprendedor comercio" data-need="datos">
@@ -312,7 +314,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span><span class="tag">Emprendedores</span><span class="tag">Comercios</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Colab y Python</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="comercio emprendedor" data-need="ventas">
@@ -327,7 +329,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Comercios</span><span class="tag">Emprendedores</span></dd></div>
       <div><dt>Se arma con</dt><dd>Looker Studio y Google Sheets</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="profesional" data-need="cuentas">
@@ -342,7 +344,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Profesionales</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Sheets y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="comercio profesional" data-need="clientes">
@@ -357,7 +359,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Comercios</span><span class="tag">Profesionales</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Forms, Sheets y Apps Script</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card" data-who="estudiante" data-need="estudio">
@@ -372,7 +374,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
       <div><dt>Para</dt><dd class="tags"><span class="tag">Estudiantes</span></dd></div>
       <div><dt>Se arma con</dt><dd>Google Colab y la API gratuita de Gemini</dd></div>
     </dl>
-    <button class="btn" type="button" disabled>Próximamente</button>
+    <button class="btn open" type="button">Elegir esta opción</button>
   </article>
 
   <article class="card more" id="more">
@@ -390,6 +392,48 @@ footer b{color:var(--ink)}
   <div><b>@proxia_ia</b> en Instagram. IA práctica, lista para usar.</div>
 </footer>
 
+
+<style>
+dialog{border:0;padding:0;border-radius:22px;max-width:520px;width:calc(100% - 28px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(15,11,38,.55)}
+.dlg{padding:22px;display:grid;gap:14px;max-height:86vh;overflow:auto}
+.dlg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dlg .q{font-size:24px}
+.x{font:inherit;font-size:22px;line-height:1;background:var(--soft);color:var(--ink);border:0;border-radius:999px;width:38px;height:38px;cursor:pointer;flex:none}
+.x:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.box{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:6px}
+.box h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.box ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.cta{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:16px;background:var(--accent);color:#fff;padding:14px 16px;border-radius:14px}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{font-size:13px;color:var(--muted);margin:0}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <div class="dlg-top">
+      <div><span class="pill" id="dlg-pill"></span><h3 class="q" id="dlg-title" style="margin-top:10px"></h3></div>
+      <button class="x" type="button" id="dlg-x" aria-label="Cerrar">&times;</button>
+    </div>
+    <p class="what" id="dlg-what"></p>
+    <dl class="meta" id="dlg-meta"></dl>
+    <div class="box">
+      <h4>Qué vas a recibir</h4>
+      <ul>
+        <li>Una guía paso a paso, en español.</li>
+        <li>Los archivos listos para usar.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Cómo sigue</h4>
+      <ul>
+        <li>Tocá "Quiero esta opción" y nos escribís por Instagram.</li>
+        <li>Te avisamos apenas esté lista para usar.</li>
+      </ul>
+    </div>
+    <a class="cta" id="dlg-cta" href="https://ig.me/m/proxia_ia" target="_blank" rel="noopener">Quiero esta opción</a>
+    <p class="note" id="dlg-note"></p>
+  </div>
+</dialog>
 <script>
 (function(){
   var state={who:"todos",need:"todo"};
@@ -426,6 +470,22 @@ footer b{color:var(--ink)}
       state[g.dataset.filter]=b.dataset.v; apply();
     });
   });
+
+  var dlg=document.getElementById("dlg");
+  function openCard(c){
+    var soon=c.querySelector(".pill").classList.contains("soon");
+    var pill=document.getElementById("dlg-pill");
+    pill.textContent=c.querySelector(".pill").textContent; pill.className="pill"+(soon?" soon":"");
+    document.getElementById("dlg-title").textContent=c.querySelector(".q").textContent;
+    document.getElementById("dlg-what").textContent=c.querySelector(".what").textContent;
+    document.getElementById("dlg-meta").innerHTML=c.querySelector(".meta").innerHTML;
+    var name=c.querySelector(".name").textContent;
+    document.getElementById("dlg-note").textContent=soon?"Esta herramienta todavía no está disponible. "+name+" se suma al catálogo cuando esté probada.":"Esta herramienta se está probando. "+name+" estará disponible cuando termine esa etapa.";
+    if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")}
+  }
+  cards.forEach(function(c){var b=c.querySelector(".open"); if(b)b.addEventListener("click",function(){openCard(c)})});
+  document.getElementById("dlg-x").addEventListener("click",function(){dlg.close()});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
   apply();
 })();
 </script>
