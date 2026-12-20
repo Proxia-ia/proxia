@@ -93,7 +93,6 @@ h1,h2,h3{text-wrap:balance;margin:0}
     </div>
   </div>
 </section>
-<p class="note" style="max-width:980px;margin:14px auto 6px;padding:0 18px">Las marcadas "A medida" se desarrollan según lo que necesites: escribinos y te contamos el plazo. Consultar no tiene costo.</p>
 <div class="count" id="count" aria-live="polite">Mostrando 17 de 17 herramientas</div>
 
 <style>
@@ -482,7 +481,7 @@ dialog::backdrop{background:rgba(15,11,38,.55)}
     document.getElementById("dlg-what").textContent=c.querySelector(".what").textContent;
     document.getElementById("dlg-meta").innerHTML=c.querySelector(".meta").innerHTML;
     var name=c.querySelector(".name").textContent;
-    document.getElementById("dlg-note").textContent=soon?name+" se desarrolla a tu medida: escribinos y te contamos el plazo. Consultar no tiene costo ni te obliga a comprar, y no se cobra nada antes de que esté lista y probada.":"Esta herramienta se está probando. "+name+" estará disponible cuando termine esa etapa.";
+    document.getElementById("dlg-note").textContent=soon?"":"Esta herramienta se está probando. "+name+" estará disponible cuando termine esa etapa.";
     document.getElementById("dlg-cta").textContent="Quiero esta opción";
     document.getElementById("dlg-how").innerHTML=soon?"<li>Tocá \"Quiero esta opción\" y nos escribís por Instagram.</li><li>Te contamos el plazo y la desarrollamos a tu medida.</li>":"<li>Tocá \"Quiero esta opción\" y nos escribís por Instagram.</li><li>Te avisamos apenas esté lista para usar.</li>";
     if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute("open","")}
