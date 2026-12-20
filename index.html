@@ -52,11 +52,26 @@ h1,h2,h3{text-wrap:balance;margin:0}
     <b>Proxia</b>
   </div>
   <div class="hero">
-    <h1>Herramientas de IA <span>ya armadas.</span></h1>
+    <h1>IA práctica, <span>lista para usar.</span></h1>
     <p>Elegí por lo que necesitás resolver. Cada una viene con guía paso a paso, en español.</p>
   </div>
 </header>
 
+<style>
+.tabs{max-width:980px;margin:22px auto 0;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tab{font:inherit;font-size:16px;font-weight:700;padding:16px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:center;transition:background .15s,color .15s}
+.tab small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:3px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab[aria-selected="true"] small{color:#E4E0FF}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel[hidden]{display:none}
+</style>
+<div class="tabs" role="tablist" aria-label="Secciones">
+  <button class="tab" type="button" role="tab" id="tab-listas" aria-selected="true" data-p="listas">Herramientas<small>Plantillas con guía paso a paso</small></button>
+  <button class="tab" type="button" role="tab" id="tab-agentes" aria-selected="false" data-p="agentes">Agentes de IA con n8n<small>Desarrollos más completos</small></button>
+</div>
+
+<div class="panel" id="panel-listas" role="tabpanel">
 <style>
 .filters{max-width:980px;margin:0 auto;padding:22px 18px 4px;display:grid;gap:16px}
 .group h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;font-weight:600}
@@ -365,14 +380,16 @@ h1,h2,h3{text-wrap:balance;margin:0}
     <p class="what">Se van sumando a este catálogo a medida que se prueban.</p>
   </article>
 </main>
+</div>
 
+<div class="panel" id="panel-agentes" role="tabpanel" hidden>
 <style>
 .sec{max-width:980px;margin:28px auto 0;padding:0 18px}
 .sec h2{margin:0 0 6px;font-size:28px;letter-spacing:-.01em}
 .sec p{margin:0;color:var(--muted);font-size:16px}
 a.btn{display:block;text-decoration:none}
 </style>
-<section class="sec" id="agentes"><h2>Agentes de IA con n8n</h2><p>Asistentes que entienden lo que les pedís y trabajan con tus propios datos.</p></section>
+<section class="sec" id="sec-agentes"><h2>Agentes de IA con n8n</h2><p>Asistentes que entienden lo que les pedís y trabajan con tus propios datos.</p></section>
 <div class="grid" id="grid-agentes">
   <article class="card">
     <div class="top">
@@ -430,6 +447,7 @@ a.btn{display:block;text-decoration:none}
     </dl>
     <a class="btn" href="https://ig.me/m/proxia_ia" target="_blank" rel="noopener">Quiero que me avisen</a>
   </article>
+</div>
 </div>
 
 <style>
@@ -535,6 +553,16 @@ dialog::backdrop{background:rgba(15,11,38,.55)}
   cards.forEach(function(c){var b=c.querySelector(".open"); if(b)b.addEventListener("click",function(){openCard(c)})});
   document.getElementById("dlg-x").addEventListener("click",function(){dlg.close()});
   dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll(".tab"));
+    function show(p){
+      tabs.forEach(function(t){t.setAttribute("aria-selected",t.dataset.p===p?"true":"false")});
+      ["listas","agentes"].forEach(function(n){document.getElementById("panel-"+n).hidden=(n!==p)});
+      try{history.replaceState(null,"",p==="agentes"?"#agentes":location.pathname+location.search)}catch(e){}
+    }
+    tabs.forEach(function(t){t.addEventListener("click",function(){show(t.dataset.p)})});
+    if(location.hash==="#agentes")show("agentes");
+  })();
   apply();
 })();
 </script>
