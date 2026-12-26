@@ -607,7 +607,7 @@ a.btn{display:block;text-decoration:none}
 <details name="faq"><summary>¿Hay que pagar algo aparte?</summary><p>Depende de la opción. Algunas usan solo una cuenta gratuita de Google. Las que usan n8n pueden necesitar un plan pago después de la prueba, y el Cerebro Proxia requiere un plan pago de Claude. Esos servicios se pagan directo a cada empresa: conviene verificar las condiciones vigentes.</p></details>
 <details name="faq"><summary>¿Qué recibo?</summary><p>Una guía paso a paso en español y los archivos listos para usar.</p></details>
 <details name="faq"><summary>¿Proxia ve mis datos?</summary><p>No. Todo queda en tus cuentas o en tu computadora. Para funcionar, algunas opciones pasan información por otros servicios, como n8n, Gemini o Claude. Cada guía explica cuáles usa.</p></details>
-<details name="faq"><summary>¿Y si me trabo o tengo una duda?</summary><p>Nos podés hacer llegar tu consulta por Instagram, antes o después de elegir.</p></details>
+<details name="faq"><summary>¿Y si me trabo o tengo una duda?</summary><p>Hacenos llegar tu consulta con el botón de abajo, antes o después de elegir.</p></details>
 <div class="faq-c"><div><b>¿Tenés otra pregunta?</b><span>Hacenos llegar tu consulta.</span></div><button type="button" id="consulta">Hacer una consulta</button></div></section>
 
 <style>
@@ -1698,15 +1698,23 @@ dialog.msj{max-width:470px}
 .msj .cta{display:block;text-align:center}
 .okm{font-weight:700;font-size:15px;color:var(--ink);background:var(--soft);border-radius:12px;padding:10px 13px}
 </style>
-<dialog class="msj" id="msj" aria-labelledby="msj-t"><div class="in">
+<dialog class="msj" id="msj" aria-labelledby="msj-t"><form class="in" id="msj-f" novalidate>
   <div class="cab"><h3 id="msj-t">Tu mensaje está listo</h3><button class="x" type="button" id="msj-x" aria-label="Cerrar">&times;</button></div>
-  <p>Podés cambiar el mensaje antes de seguir.</p>
-  <label class="sel" id="msj-s" hidden>¿Sobre qué es tu consulta?<select id="msj-q"></select></label>
-  <textarea class="txm" id="msj-m" aria-label="Mensaje para Instagram"></textarea>
-  <a class="cta" id="msj-c" href="https://ig.me/m/proxia_ia" target="_blank" rel="noopener">Escribir por Instagram</a>
-  <p class="resp"><b>El mensaje se copia solo.</b> Cuando se abra el chat, mantené apretado donde se escribe y tocá <b>Pegar</b>.</p>
-  <div class="okm" id="msj-ok" role="status" hidden></div>
-</div></dialog>
+  <div id="msj-1" class="paso1">
+    <label class="sel" id="msj-s" hidden>¿Sobre qué es tu consulta?<select id="msj-q"></select></label>
+    <label class="sel">Mensaje<textarea class="txm" id="msj-m" maxlength="1500"></textarea></label>
+    <a class="cta" id="msj-w" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button type="button" class="otro" id="msj-o" aria-expanded="false" aria-controls="msj-3">Prefiero dejar mi contacto</button>
+    <div id="msj-3" class="paso1" hidden>
+    <label class="sel">¿Dónde te respondemos?<input class="txm uno" id="msj-i" type="text" maxlength="120" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Tu Instagram o tu mail"></label>
+    <input id="msj-h" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="tramp">
+    <button class="cta" id="msj-c" type="submit">Enviar consulta</button>
+    <p class="resp">Usamos tu contacto solo para responderte.</p>
+    </div>
+    <div class="okm" id="msj-ok" role="alert" hidden></div>
+  </div>
+  <div id="msj-2" class="listo" role="status" tabindex="-1" hidden><b class="tic" aria-hidden="true">✓</b><h3>¡Mensaje enviado!</h3><p>Te respondemos a <strong id="msj-r"></strong>.</p><button type="button" class="cta" id="msj-z">Seguir mirando</button></div>
+</form></dialog>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -1723,17 +1731,18 @@ dialog.msj{max-width:470px}
     navigator.clipboard.writeText(t.value).then(function(){di(true)},function(){di(false)});
   }
   var msj=$("msj");
-  function escribir(n,t){$("msj-m").value=t||txt(n); $("msj-s").hidden=!t; $("msj-t").textContent=t?"Hacé tu consulta":"Tu mensaje está listo"; $("msj-ok").hidden=true; if(msj.showModal)msj.showModal(); else msj.setAttribute("open",""); $("msj-c").focus()}
-  var sel=$("msj-q"), G="Hola, tengo una consulta: ";
+  function escribir(n,t){$("msj-m").value=t||txt(n); $("msj-s").hidden=!t; $("msj-t").textContent=t?"Hacé tu consulta":"Tu mensaje está listo"; $("msj-ok").hidden=true; $("msj-1").hidden=false; $("msj-2").hidden=true; $("msj-t").hidden=false; if(msj.showModal)msj.showModal(); else msj.setAttribute("open",""); otro(false); if(!t)$("msj-w").focus()}
+  var sel=$("msj-q"), SALUDO="Hola, tengo una consulta: ";
   sel.innerHTML='<option value="">Algo general</option>'+[["panel-listas","Herramientas"],["panel-agentes","Agentes de IA"],["panel-cerebro","Cerebro"]].map(function(g){return '<optgroup label="'+g[1]+'">'+[].map.call(document.querySelectorAll("#"+g[0]+" .card .name"),function(x){return "<option>"+x.textContent.trim()+"</option>"}).join("")+"</optgroup>"}).join("");
-  function inicio(n){return n?"Hola, tengo una consulta sobre "+n+": ":G}
+  function inicio(n){return n?"Hola, tengo una consulta sobre "+n+": ":SALUDO}
   var previo="";
   /* Cambia el comienzo sin perder lo que la persona ya escribió */
   sel.addEventListener("change",function(){var m=$("msj-m"), a=inicio(previo), r=m.value.indexOf(a)===0?m.value.slice(a.length):""; m.value=inicio(sel.value)+r; previo=sel.value});
-  $("consulta").addEventListener("click",function(){sel.value=previo=""; escribir("",G); sel.focus()});
+  $("consulta").addEventListener("click",function(){sel.value=previo=""; escribir("",SALUDO); sel.focus()});
+  window.__escribir=escribir;
   $("msj-x").addEventListener("click",function(){msj.close()});
   msj.addEventListener("click",function(e){if(e.target===msj)msj.close()});
-  $("msj-c").addEventListener("click",function(){if(!porWsp(this,$("msj-m")))copiar($("msj-m"),$("msj-ok"))});
+  
   if(WSP){document.querySelector(".msj .resp").hidden=true; $("msj-c").textContent="Enviar por WhatsApp"; $("msj-c").closest(".in").querySelector("p").textContent="Al tocar el botón se abre WhatsApp con el mensaje escrito. Lo enviás y listo."; var fa=document.querySelectorAll(".faq details p"); fa[fa.length-1].textContent="Nos podés hacer llegar tu consulta por WhatsApp o Instagram, antes o después de elegir."}
   function nombre(c){var x=c.querySelector(".name"); return x?x.textContent.trim():""}
   document.querySelectorAll('.card a.btn[href*="ig.me"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault(); escribir(nombre(a.closest(".card")))})});
@@ -2124,6 +2133,68 @@ dialog a.cta{background:linear-gradient(160deg,#7263FF,#5B4CF5 50%,#4A3BE6);colo
   });
   document.querySelectorAll(".chips[data-filter]").forEach(function(f){f.addEventListener("click",function(e){var b=e.target.closest(".chip"); if(b&&f.scrollWidth>f.clientWidth)f.scrollTo({left:b.offsetLeft-(f.clientWidth-b.offsetWidth)/2,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})});
   document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){requestAnimationFrame(function(){document.querySelectorAll(".panel:not([hidden]) .mp").forEach(medir)})})});
+})();
+</script>
+<style>
+.msj a.cta{display:block;box-sizing:border-box;margin:0;font-size:17px;font-weight:700;width:100%;padding:14px;border-radius:14px;text-align:center;text-decoration:none}
+.msj .otro{font:inherit;font-size:15.5px;font-weight:600;border:0;background:none;color:var(--ink);padding:9px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;justify-self:center;border-radius:8px}
+.msj .paso1 .paso1{border-top:1px solid var(--vb);padding-top:14px}
+.msj .paso1,.msj .listo{display:grid;gap:13px}
+.msj .cab .x{margin-left:auto}
+.msj [hidden]{display:none!important}
+.msj .uno{min-height:0;height:50px;resize:none}
+.msj .txm{font-weight:500}
+.msj .txm:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.msj .uno[aria-invalid="true"]{border-color:#FF8FA8}
+.msj button.cta{font:inherit;font-size:17px;font-weight:700;border:0;width:100%;padding:14px;border-radius:14px;cursor:pointer;background:linear-gradient(160deg,#7263FF,#5B4CF5 50%,#4A3BE6);color:#fff}
+.msj button.cta:disabled{opacity:.65;cursor:default}
+.tramp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.listo{text-align:center;justify-items:center;padding:4px 0 6px;outline:0}
+.listo h3{font-size:25px}
+.listo strong{color:var(--ink);overflow-wrap:anywhere}
+.tic{display:grid;place-items:center;width:72px;height:72px;border-radius:24px;background:linear-gradient(150deg,#8B7DFF,#5B4CF5);color:#fff;font-size:36px;box-shadow:0 6px 0 #3529B5,0 16px 30px rgba(91,76,245,.4);animation:tic .55s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes tic{from{transform:scale(0) rotate(-40deg)}}
+@media (prefers-reduced-motion:reduce){.tic{animation:none}}
+</style>
+<script>
+(function(){
+  /* Formulario de Google que recibe los mensajes. Se completa con los datos del link "completado previamente" */
+  var FORM={url:"",mensaje:"",contacto:""};
+  var $=function(i){return document.getElementById(i)}, b=$("msj-c"), ok=$("msj-ok"), c=$("msj-i");
+  /* WhatsApp: número (código de país, área y número, al revés) o nombre de usuario con @ */
+  var WSP="3302771411945";
+  var w=$("msj-w"), o3=$("msj-o");
+  window.otro=function(v){$("msj-3").hidden=!v; o3.hidden=v||!FORM.url; o3.setAttribute("aria-expanded",v); link()};
+  /* El enlace queda completo desde que se abre la ventana, no recién al tocar */
+  function link(){var m=$("msj-m").value.trim(); w.href="https://wa.me/"+(WSP.charAt(0)==="@"?WSP.slice(1):WSP.split("").reverse().join(""))+"?text="+encodeURIComponent(m)}
+  $("msj-m").addEventListener("input",link); $("msj-q").addEventListener("change",function(){setTimeout(link,0)});
+  o3.addEventListener("click",function(){otro(true); aviso(""); c.focus()});
+  w.addEventListener("click",function(e){
+    var m=$("msj-m").value.trim();
+    if(!m){e.preventDefault(); aviso("Escribí tu mensaje."); $("msj-m").focus(); return}
+    if(!WSP){e.preventDefault(); aviso("Vista previa: WhatsApp todavía no está conectado."); return}
+    aviso(""); link();
+  });
+  function aviso(t){ok.textContent=t; ok.hidden=!t}
+  /* "Me interesa" abre directo el mensaje */
+  document.addEventListener("click",function(e){
+    var o=e.target.closest&&e.target.closest("#grid .card .open"); if(!o)return;
+    e.preventDefault(); e.stopImmediatePropagation(); __escribir(o.closest(".card").querySelector(".name").textContent.trim());
+  },true);
+  c.addEventListener("input",function(){c.removeAttribute("aria-invalid"); aviso("")});
+  function enviado(v){$("msj-r").textContent=v; $("msj-1").hidden=true; $("msj-t").hidden=true; $("msj-2").hidden=false; $("msj-2").focus(); if(window.__proxia3d)__proxia3d.romper()}
+  $("msj-f").addEventListener("submit",function(e){
+    e.preventDefault(); if(b.disabled)return;
+    var m=$("msj-m").value.trim(), v=c.value.trim();
+    if(!m){aviso("Escribí tu mensaje."); $("msj-m").focus(); return}
+    if(v.length<3||/\s/.test(v)){c.setAttribute("aria-invalid","true"); aviso("Dejá tu usuario de Instagram o tu mail, sin espacios, para poder responderte."); c.focus(); return}
+    if($("msj-h").value){enviado(v); return}
+    if(!FORM.url){aviso("Vista previa: el envío todavía no está conectado."); return}
+    var d=new URLSearchParams(); d.append(FORM.mensaje,m); d.append(FORM.contacto,v);
+    b.disabled=true; b.textContent="Enviando…"; aviso("");
+    fetch(FORM.url,{method:"POST",mode:"no-cors",body:d}).then(function(){enviado(v)},function(){aviso("No se pudo enviar. Revisá tu conexión y probá de nuevo.")}).then(function(){b.disabled=false; b.textContent="Enviar consulta"});
+  });
+  $("msj-z").addEventListener("click",function(){$("msj").close()});
 })();
 </script>
 <script>
